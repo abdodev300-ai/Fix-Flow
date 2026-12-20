@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "WorkshopAccount": {
+      "title": "WorkshopAccount",
+      "description": "Authenticated workshop owner account & cloud sync metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this workspace"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Google account display name"
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified owner email address (private to owner)"
+        },
+        "workshopName": {
+          "type": "string",
+          "description": "Active workshop name from ShopSettings"
+        },
+        "ordersSyncedCount": {
+          "type": "integer",
+          "description": "Number of orders in the last cloud sync"
+        },
+        "customersSyncedCount": {
+          "type": "integer",
+          "description": "Number of customers in the last cloud sync"
+        },
+        "partsSyncedCount": {
+          "type": "integer",
+          "description": "Number of inventory parts in the last cloud sync"
+        },
+        "passportsSyncedCount": {
+          "type": "integer",
+          "description": "Number of digital repair passports in the last cloud sync"
+        },
+        "lastSyncAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync (FieldValue.serverTimestamp())"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when cloud workspace was created (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "workshopName",
+        "ordersSyncedCount",
+        "customersSyncedCount",
+        "partsSyncedCount",
+        "passportsSyncedCount",
+        "lastSyncAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudCustomer": {
+      "title": "CloudCustomer",
+      "description": "Cloud-synced customer record owned by the authenticated workshop user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "phoneNumber",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudRepairOrder": {
+      "title": "CloudRepairOrder",
+      "description": "Cloud-synced repair order summary owned by the authenticated workshop user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "deviceCategory": { "type": "string" },
+        "deviceManufacturer": { "type": "string" },
+        "deviceModel": { "type": "string" },
+        "serialOrImei": { "type": "string" },
+        "reportedProblem": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "RECEIVED",
+            "DIAGNOSING",
+            "WAITING_FOR_PARTS",
+            "IN_PROGRESS",
+            "READY_FOR_PICKUP",
+            "DELIVERED",
+            "CANCELLED"
+          ]
+        },
+        "warrantyDays": { "type": "integer" },
+        "totalAmountCents": { "type": "integer" },
+        "amountPaidCents": { "type": "integer" },
+        "remainingBalanceCents": { "type": "integer" },
+        "currencyCode": { "type": "string" },
+        "passportCode": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "customerName",
+        "deviceCategory",
+        "deviceManufacturer",
+        "deviceModel",
+        "reportedProblem",
+        "status",
+        "warrantyDays",
+        "totalAmountCents",
+        "amountPaidCents",
+        "remainingBalanceCents",
+        "currencyCode",
+        "passportCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudInventoryPart": {
+      "title": "CloudInventoryPart",
+      "description": "Cloud-synced spare part stock snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "partName": { "type": "string" },
+        "category": { "type": "string" },
+        "sku": { "type": "string" },
+        "quantityAvailable": { "type": "integer" },
+        "minStockThreshold": { "type": "integer" },
+        "sellingPriceCents": { "type": "integer" },
+        "supplierName": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "partName",
+        "category",
+        "sku",
+        "quantityAvailable",
+        "minStockThreshold",
+        "sellingPriceCents",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudRepairPassport": {
+      "title": "CloudRepairPassport",
+      "description": "Digital Repair Passport verification card stored for the authenticated workshop.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "passportCode": { "type": "string" },
+        "workshopName": { "type": "string" },
+        "deviceSummary": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "RECEIVED",
+            "DIAGNOSING",
+            "WAITING_FOR_PARTS",
+            "IN_PROGRESS",
+            "READY_FOR_PICKUP",
+            "DELIVERED",
+            "CANCELLED"
+          ]
+        },
+        "warrantyDays": { "type": "integer" },
+        "warrantySummary": { "type": "string" },
+        "totalAmountCents": { "type": "integer" },
+        "amountPaidCents": { "type": "integer" },
+        "currencyCode": { "type": "string" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "orderId",
+        "orderNumber",
+        "passportCode",
+        "workshopName",
+        "deviceSummary",
+        "status",
+        "warrantyDays",
+        "warrantySummary",
+        "totalAmountCents",
+        "amountPaidCents",
+        "currencyCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/WorkshopAccount" },
+      "description": "Owner profile and last cloud sync status."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CloudCustomer" },
+      "description": "User-scoped synced customer records."
+    },
+    "/users/{userId}/repair_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CloudRepairOrder" },
+      "description": "User-scoped synced repair order summaries."
+    },
+    "/users/{userId}/inventory/{partId}": {
+      "schema": { "$ref": "#/entities/CloudInventoryPart" },
+      "description": "User-scoped synced spare parts inventory."
+    },
+    "/users/{userId}/repair_passports/{passportId}": {
+      "schema": { "$ref": "#/entities/CloudRepairPassport" },
+      "description": "User-scoped Digital Repair Passports."
+    }
+  }
+}

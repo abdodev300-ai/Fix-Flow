@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">Nederlands</string>
+    <string name="setup_wizard_title">Snelle werkplaatsinstelling</string>
+    <string name="choose_language_25">Kies taal (25 talen)</string>
+    <string name="sign_in_with_google">Inloggen met Google</string>
+</resources>

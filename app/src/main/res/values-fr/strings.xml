@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">Français</string>
+    <string name="setup_wizard_title">Configuration rapide de l\'atelier</string>
+    <string name="choose_language_25">Choisir la langue (25 langues)</string>
+    <string name="sign_in_with_google">Se connecter avec Google</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">Русский</string>
+    <string name="setup_wizard_title">Быстрая настройка мастерской</string>
+    <string name="choose_language_25">Выбрать язык (25 языков)</string>
+    <string name="sign_in_with_google">Войти через Google</string>
+</resources>

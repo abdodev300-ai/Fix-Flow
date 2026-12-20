@@ -1,0 +1,61 @@
+{
+  "generated_at_utc": "2026-12-19T17:25:55Z",
+  "datasets": [
+    {
+      "id": "etalab_refurb_prices",
+      "url": "https://static.data.gouv.fr/resources/indice-des-prix-du-reconditionne-en-france/501a6f1b-a799-402f-adfc-e86633be7757/20261203-220004/indice-prix-reconditionne-2026-11.json",
+      "license": "Licence Ouverte v2.0 (Etalab / French Government Open Data)",
+      "bytes": 528267,
+      "sha256": "0ce91081c8c3648cf6472fd0537465566d30aaf8c93c6799c11520122e0370fb",
+      "fetched_at_utc": "2026-12-19T17:25:54Z"
+    },
+    {
+      "id": "ingram_laptop_repairability",
+      "url": "https://static.data.gouv.fr/resources/indice-reparabilite-ingram-micro/20260707-141821/indice-reparabilite-ingram-micro-s1-2026.csv",
+      "license": "French Ministry Indice de Reparabilite Open Data (data.gouv.fr)",
+      "bytes": 52750,
+      "sha256": "251c1a6ccc346873b6f87925c1f348d0b7655dea904c24a8a3db10c1fee1f14f",
+      "fetched_at_utc": "2026-12-19T17:25:54Z"
+    },
+    {
+      "id": "etalab_tv_durability",
+      "url": "https://static.data.gouv.fr/resources/fichiers-consolides-des-donnees-respectant-le-schema-indice-de-durabilite-televiseur/3df7e799-cba8-4f74-b33c-6d9db9b6361e/20261219-092503/consolidation-etalab-indice-durabilite-televiseur-v-0.1.1-20261219.csv",
+      "license": "Licence Ouverte v2.0 (Etalab Consolidated Open Data)",
+      "bytes": 2667486,
+      "sha256": "04dcec401fa92c95ed3445c8925b79f29e561e340b80fa615e87d9a19012843b",
+      "fetched_at_utc": "2026-12-19T17:25:54Z"
+    },
+    {
+      "id": "systemd_usb_ids",
+      "url": "https://raw.githubusercontent.com/systemd/systemd/main/hwdb.d/usb.ids",
+      "license": "Public Domain / Linux USB ID Repository (linux-usb.org)",
+      "bytes": 730648,
+      "sha256": "c3d04520dbf4a2e02aa43753dff35d3acbe44900984dba2de9d7344d4fe281ee",
+      "fetched_at_utc": "2026-12-19T17:25:54Z"
+    },
+    {
+      "id": "pciutils_pci_ids",
+      "url": "https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids",
+      "license": "Public Domain / BSD-style (pci-ids.ucw.cz)",
+      "bytes": 1704387,
+      "sha256": "852fa3ca8a87c907bf470a23fccb4ce1482c56a0b6e2c6d1a22fc2fbbc6bfef4",
+      "fetched_at_utc": "2026-12-19T17:25:54Z"
+    },
+    {
+      "id": "ocp_fault_schema",
+      "url": "https://raw.githubusercontent.com/OpenComputeProject/OCP-HM-HFM-Hardware_Fault_Management/main/specs/System-Debug/src/status_dump_schema/schema.json",
+      "license": "Open Compute Project Specification",
+      "bytes": 13151,
+      "sha256": "33a01520c2ffbf5dcea3a0eea3937b6a2665fbb383c511aaca3d37b026b005bf",
+      "fetched_at_utc": "2026-12-19T17:25:54Z"
+    }
+  ],
+  "summary": {
+    "refurbished_market_models": 211,
+    "repairability_added_ingram": 0,
+    "repairability_added_etalab_tv": 199,
+    "hardware_id_vendors": 227,
+    "hardware_id_devices": 1800,
+    "ora_indexed_cases": 2850
+  }
+}

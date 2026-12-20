@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">اردو</string>
+    <string name="setup_wizard_title">ورکشاپ فوری سیٹ اپ</string>
+    <string name="choose_language_25">زبان منتخب کریں (25 زبانیں)</string>
+    <string name="sign_in_with_google">Google کے ساتھ سائن ان کریں</string>
+</resources>

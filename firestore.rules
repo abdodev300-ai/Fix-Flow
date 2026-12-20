@@ -1,0 +1,276 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidOrderStatus(status) {
+      return status in [
+        'RECEIVED',
+        'DIAGNOSING',
+        'WAITING_FOR_PARTS',
+        'IN_PROGRESS',
+        'READY_FOR_PICKUP',
+        'DELIVERED',
+        'CANCELLED'
+      ];
+    }
+
+    function isValidWorkshopAccount(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+             data.workshopName is string && data.workshopName.size() >= 1 && data.workshopName.size() <= 160 &&
+             data.ordersSyncedCount is int && data.ordersSyncedCount >= 0 &&
+             data.customersSyncedCount is int && data.customersSyncedCount >= 0 &&
+             data.partsSyncedCount is int && data.partsSyncedCount >= 0 &&
+             data.passportsSyncedCount is int && data.passportsSyncedCount >= 0 &&
+             data.lastSyncAt is timestamp && data.lastSyncAt <= request.time &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCloudCustomer(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 160 &&
+             data.phoneNumber is string && data.phoneNumber.size() >= 1 && data.phoneNumber.size() <= 60 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 200)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCloudOrder(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.orderNumber is string && data.orderNumber.size() >= 1 && data.orderNumber.size() <= 64 &&
+             data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 160 &&
+             data.deviceCategory is string && data.deviceCategory.size() >= 1 && data.deviceCategory.size() <= 80 &&
+             data.deviceManufacturer is string && data.deviceManufacturer.size() <= 120 &&
+             data.deviceModel is string && data.deviceModel.size() <= 160 &&
+             (!('serialOrImei' in data) || (data.serialOrImei is string && data.serialOrImei.size() <= 120)) &&
+             data.reportedProblem is string && data.reportedProblem.size() <= 1000 &&
+             data.status is string && isValidOrderStatus(data.status) &&
+             data.warrantyDays is int && data.warrantyDays >= 0 && data.warrantyDays <= 3650 &&
+             data.totalAmountCents is int && data.totalAmountCents >= 0 &&
+             data.amountPaidCents is int && data.amountPaidCents >= 0 &&
+             data.remainingBalanceCents is int && data.remainingBalanceCents >= 0 &&
+             data.currencyCode is string && data.currencyCode.size() >= 3 && data.currencyCode.size() <= 10 &&
+             data.passportCode is string && data.passportCode.size() >= 4 && data.passportCode.size() <= 64 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCloudPart(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.partName is string && data.partName.size() >= 1 && data.partName.size() <= 160 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 100 &&
+             data.sku is string && data.sku.size() >= 1 && data.sku.size() <= 80 &&
+             data.quantityAvailable is int &&
+             data.minStockThreshold is int && data.minStockThreshold >= 0 &&
+             data.sellingPriceCents is int && data.sellingPriceCents >= 0 &&
+             (!('supplierName' in data) || (data.supplierName is string && data.supplierName.size() <= 160)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCloudPassport(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.orderId is string && isValidId(data.orderId) &&
+             data.orderNumber is string && data.orderNumber.size() >= 1 && data.orderNumber.size() <= 64 &&
+             data.passportCode is string && data.passportCode.size() >= 4 && data.passportCode.size() <= 64 &&
+             data.workshopName is string && data.workshopName.size() >= 1 && data.workshopName.size() <= 160 &&
+             data.deviceSummary is string && data.deviceSummary.size() >= 1 && data.deviceSummary.size() <= 240 &&
+             data.status is string && isValidOrderStatus(data.status) &&
+             data.warrantyDays is int && data.warrantyDays >= 0 && data.warrantyDays <= 3650 &&
+             data.warrantySummary is string && data.warrantySummary.size() >= 1 && data.warrantySummary.size() <= 240 &&
+             data.totalAmountCents is int && data.totalAmountCents >= 0 &&
+             data.amountPaidCents is int && data.amountPaidCents >= 0 &&
+             data.currencyCode is string && data.currencyCode.size() >= 3 && data.currencyCode.size() <= 10 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'workshopName',
+                         'ordersSyncedCount', 'customersSyncedCount',
+                         'partsSyncedCount', 'passportsSyncedCount',
+                         'lastSyncAt', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'workshopName',
+                         'ordersSyncedCount', 'customersSyncedCount',
+                         'partsSyncedCount', 'passportsSyncedCount',
+                         'lastSyncAt', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidWorkshopAccount(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidWorkshopAccount(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'email', 'workshopName',
+                         'ordersSyncedCount', 'customersSyncedCount',
+                         'partsSyncedCount', 'passportsSyncedCount',
+                         'lastSyncAt', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /customers/{customerId} {
+        allow get: if isOwner(userId) && isValidId(customerId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(customerId) &&
+                         incoming().keys().hasAll(['userId', 'fullName', 'phoneNumber', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'fullName', 'phoneNumber', 'email', 'notes', 'createdAt', 'updatedAt']) &&
+                         isValidCloudCustomer(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(customerId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidCloudCustomer(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phoneNumber', 'email', 'notes', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(customerId);
+      }
+
+      match /repair_orders/{orderId} {
+        allow get: if isOwner(userId) && isValidId(orderId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(orderId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'orderNumber', 'customerName', 'deviceCategory',
+                           'deviceManufacturer', 'deviceModel', 'reportedProblem',
+                           'status', 'warrantyDays', 'totalAmountCents', 'amountPaidCents',
+                           'remainingBalanceCents', 'currencyCode', 'passportCode',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'orderNumber', 'customerName', 'deviceCategory',
+                           'deviceManufacturer', 'deviceModel', 'serialOrImei', 'reportedProblem',
+                           'status', 'warrantyDays', 'totalAmountCents', 'amountPaidCents',
+                           'remainingBalanceCents', 'currencyCode', 'passportCode',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidCloudOrder(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(orderId) &&
+                         existing().status != 'CANCELLED' &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidCloudOrder(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'orderNumber', 'customerName', 'deviceCategory',
+                           'deviceManufacturer', 'deviceModel', 'serialOrImei', 'reportedProblem',
+                           'status', 'warrantyDays', 'totalAmountCents', 'amountPaidCents',
+                           'remainingBalanceCents', 'currencyCode', 'passportCode',
+                           'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(orderId);
+      }
+
+      match /inventory/{partId} {
+        allow get: if isOwner(userId) && isValidId(partId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(partId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'partName', 'category', 'sku',
+                           'quantityAvailable', 'minStockThreshold', 'sellingPriceCents',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'partName', 'category', 'sku',
+                           'quantityAvailable', 'minStockThreshold', 'sellingPriceCents',
+                           'supplierName', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidCloudPart(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(partId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidCloudPart(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'partName', 'category', 'sku', 'quantityAvailable',
+                           'minStockThreshold', 'sellingPriceCents', 'supplierName', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(partId);
+      }
+
+      match /repair_passports/{passportId} {
+        allow get: if isOwner(userId) && isValidId(passportId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(passportId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'orderId', 'orderNumber', 'passportCode',
+                           'workshopName', 'deviceSummary', 'status', 'warrantyDays',
+                           'warrantySummary', 'totalAmountCents', 'amountPaidCents',
+                           'currencyCode', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'orderId', 'orderNumber', 'passportCode',
+                           'workshopName', 'deviceSummary', 'status', 'warrantyDays',
+                           'warrantySummary', 'totalAmountCents', 'amountPaidCents',
+                           'currencyCode', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidCloudPassport(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(passportId) &&
+                         existing().status != 'CANCELLED' &&
+                         incoming().userId == existing().userId &&
+                         incoming().orderId == existing().orderId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidCloudPassport(incoming(), userId) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'orderNumber', 'passportCode', 'workshopName', 'deviceSummary',
+                           'status', 'warrantyDays', 'warrantySummary', 'totalAmountCents',
+                           'amountPaidCents', 'currencyCode', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(passportId);
+      }
+    }
+  }
+}

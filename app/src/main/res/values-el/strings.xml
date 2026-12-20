@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">Ελληνικά</string>
+    <string name="setup_wizard_title">Γρήγορη ρύθμιση συνεργείου</string>
+    <string name="choose_language_25">Επιλογή γλώσσας (25 γλώσσες)</string>
+    <string name="sign_in_with_google">Σύνδεση με Google</string>
+</resources>

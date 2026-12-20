@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixflow.local/schemas/device_manual.schema.json",
+  "title": "FixFlow Service Manual & Schematic Metadata Schema",
+  "description": "Schema for registering commercially licensed service manuals, boardviews, schematics, and IC datasheets.",
+  "type": "object",
+  "required": ["bundle_version", "sources", "technical_documents"],
+  "additionalProperties": false,
+  "properties": {
+    "bundle_version": { "type": "string", "const": "1.0" },
+    "sources": {
+      "type": "array",
+      "minItems": 1
+    },
+    "brands": { "type": "array" },
+    "device_models": { "type": "array" },
+    "technical_documents": {
+      "type": "array",
+      "minItems": 1
+    }
+  }
+}

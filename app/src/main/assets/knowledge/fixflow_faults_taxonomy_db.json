@@ -1,0 +1,752 @@
+{
+  "schema_version": "1.0.0",
+  "database_name": "FixFlow Comprehensive Hardware & Software Faults Taxonomy",
+  "coverage_categories": ["Smartphone", "Laptop", "TV", "Mower"],
+  "faults": [
+    {
+      "id": "flt_phone_display_oled_damage",
+      "category": "Smartphone",
+      "subsystem": "Display & Digitizer",
+      "severity": "MEDIUM",
+      "complexity": "MEDIUM",
+      "estimated_minutes": 45,
+      "title_en": "Cracked OLED/AMOLED Panel, Green/Pink Vertical Lines, or Blackout",
+      "title_ar": "كسر شاشة OLED/AMOLED أو ظهور خطوط خضراء/وردية أو انطفاء الصورة",
+      "visual_cues_en": [
+        "Spiderweb front glass cracks",
+        "Inkbleed purple/black blotches spreading under glass",
+        "Bright vertical green, white, or pink lines across OLED",
+        "Flickering band near bottom chin flex"
+      ],
+      "visual_cues_ar": [
+        "شروخ عنكبوتية بالزجاج الأمامي",
+        "بقع حبر سوداء أو بنفسجية تحت الشاشة",
+        "خطوط عمودية خضراء أو وردية أو بيضاء مضيئة",
+        "ارتعاش أو وميض أسفل الشاشة قرب فلاتة الشاشة"
+      ],
+      "symptoms_en": ["black screen", "green line", "pink line", "cracked screen", "touch not working", "ghost touch", "oled bleeding"],
+      "symptoms_ar": ["شاشة سوداء", "شاشة مكسورة", "خط أخضر", "خط وردي", "التاتش لا يعمل", "لمس عشوائي", "حبر بالشاشة"],
+      "keywords": ["screen", "oled", "amoled", "lcd", "touch", "digitizer", "green line", "cracked", "display", "شاشة", "تاتش", "مكسورة", "سوداء"],
+      "probable_causes_en": [
+        "Fractured flexible OLED substrate or COF display driver IC",
+        "Torn/corroded display FPC flex cable or lifted motherboard connector pins",
+        "Bent mid-frame chassis pinching the OLED panel corners"
+      ],
+      "probable_causes_ar": [
+        "تلف طبقة OLED الداخلية أو منظم COF الخاص بالشاشة",
+        "قطع أو أكسدة بفلاتة الشاشة أو خلع ريش كونكتور البوردة",
+        "اعوجاج بالشاسيه يضغط على حواف الشاشة المكسورة"
+      ],
+      "bench_tests_en": [
+        "Check USB-C ammeter boot draw (0.35A–0.90A normal boot without display = motherboard likely alive).",
+        "Test known-good test panel and inspect display FPC socket under microscope for liquid or bent pins.",
+        "Measure diode-mode readings on MIPI data lanes and ELVDD/ELVSS display power rails."
+      ],
+      "bench_tests_ar": [
+        "فحص سحب الأمبير على الشاحن (سحب 0.35A–0.90A يدل على إقلاع البوردة رغم سواد الشاشة).",
+        "تجربة شاشة فحص سليمة وفحص سوكت الشاشة تحت الميكروسكوب بحثاً عن أكسدة أو تلف.",
+        "قياس الممانعة على خطوط بيانات MIPI وخطوط تغذية ELVDD/ELVSS."
+      ],
+      "repair_procedure_en": [
+        "Disconnect battery immediately before touching display FPC.",
+        "Straighten bent housing corners before seating new OLED assembly.",
+        "Transfer ambient light/earpiece flex carefully (avoid tearing Face ID flex on iPhones) and program True Tone/display EEPROM where supported."
+      ],
+      "repair_procedure_ar": [
+        "فصل البطارية فوراً قبل فك أو تركيب فلاتة الشاشة.",
+        "استعدال أي اعوجاج في الإطار المعدني قبل تثبيت الشاشة الجديدة.",
+        "نقل فلاتة الحساسات بحذر (دون قطع فلاتة Face ID في آيفون) وبرمجة شريحة True Tone عند الحاجة."
+      ],
+      "required_tools": ["Isopropyl 99%", "Heat Plate 75C", "Plastic Pry Picks", "True Tone Programmer", "Microscope"],
+      "recommended_part_ids": ["prt_iphone_oled", "prt_samsung_amoled", "prt_xiaomi_display", "prt_pixel_display", "prt_huawei_oppo_display"],
+      "safety_warning_en": "Never puncture adjacent Li-ion pouch cell with metal prying tools while removing cracked glass; keep glass splinters away from battery.",
+      "safety_warning_ar": "ممنوع استخدام أدوات معدنية حادة قرب البطارية أثناء فك الشاشة المكسورة لتجنب ثقبها أو اشتعالها."
+    },
+    {
+      "id": "flt_phone_battery_swollen_drain",
+      "category": "Smartphone",
+      "subsystem": "Battery & BMS",
+      "severity": "CRITICAL",
+      "complexity": "EASY",
+      "estimated_minutes": 30,
+      "title_en": "Swollen Battery, Rapid Drain, Bootloop at Logo, or Sudden Shutdown",
+      "title_ar": "انتفاخ البطارية أو نفاد الشحن السريع أو إعادة التشغيل عند الشعار",
+      "visual_cues_en": [
+        "Back glass or display lifting slightly from frame",
+        "Pouch battery feels puffy or wrinkled",
+        "White/powdery corrosion around battery FPC terminal"
+      ],
+      "visual_cues_ar": [
+        "ارتفاع الغطاء الخلفي أو الشاشة عن الإطار بوضوح",
+        "انتفاخ واضح أو تجعد بغلاف البطارية",
+        "أكسدة بيضاء عند ريش فلاتة البطارية"
+      ],
+      "symptoms_en": ["swollen battery", "fast drain", "restarts at apple logo", "restarts randomly", "battery 1 percent", "overheating back"],
+      "symptoms_ar": ["بطارية منتفخة", "شحن يخلص بسرعة", "ريستارت", "يفصل فجأة", "نسبة البطارية 1%", "سخونة البطارية"],
+      "keywords": ["battery", "swollen", "drain", "shutdown", "bootloop", "1%", "health", "بطارية", "منتفخة", "تسريب", "يفصل"],
+      "probable_causes_en": [
+        "Degraded Li-ion cathode with high internal impedance causing voltage sag under load",
+        "Gas buildup inside swollen cell pushing display/back glass outward",
+        "Damaged BMS data lines (SWI/I2C/HDQ) causing 1% reading and 3-minute thermal reboot"
+      ],
+      "probable_causes_ar": [
+        "تلف خلايا الليثيوم وارتفاع المقاومة الداخلية مما يسبب هبوط الفولت عند التحميل",
+        "تجمع غازات داخل البطارية المنتفخة وضغطها على الشاشة أو الظهر",
+        "انقطاع خط بيانات البطارية (I2C/SWI) مما يسبب قراءة 1% وإعادة تشغيل كل 3 دقائق"
+      ],
+      "bench_tests_en": [
+        "Inspect battery terminal resistance and measure standby leakage on DC PSU at 4.0V.",
+        "Check iOS Panic-Full log for 'thermalmonitord / gas gauge' missing sensor messages.",
+        "Measure cell open-circuit voltage (< 3.2V indicates deep over-discharge)."
+      ],
+      "bench_tests_ar": [
+        "فحص سحب البوردة على الباور سبلاي عند 4.0 فولت للتأكد من عدم وجود تسريب في المازربورد.",
+        "مراجعة سجلات الأعطال للتأكد من قراءة مستشعر البطارية وعدم تلف مسار البيانات.",
+        "قياس جهد الخلية المباشر (أقل من 3.2 فولت يعني تفريغ عميق)."
+      ],
+      "repair_procedure_en": [
+        "Discharge swollen battery below 25% if possible before removal; use IPA along pull-tabs.",
+        "Install fresh adhesive strips and calibrate battery percentage (0–100% cycle).",
+        "On iPhone 11–16, transfer original BMS flex or advise customer regarding Battery Health notification."
+      ],
+      "repair_procedure_ar": [
+        "تفريغ البطارية المنتفخة إن أمكن قبل الفك واستخدام كحول لإذابة اللاصق دون ثقب.",
+        "تركيب شرائط لاصق أصلية لضمان ثبات البطارية ومنع تلف الفلاتات.",
+        "في آيفون 11–16، إبلاغ العميل مسبقاً بخيارات نقل BMS أو رسالة الصيانة."
+      ],
+      "required_tools": ["99% IPA", "ESD Plastic Spudger", "Battery Pull Strips", "DC Power Supply", "Spot Welder (Optional)"],
+      "recommended_part_ids": ["prt_iphone_battery", "prt_samsung_battery", "prt_xiaomi_battery", "prt_huawei_oppo_battery"],
+      "safety_warning_en": "CRITICAL FIRE HAZARD: Swollen Li-ion packs must never be bent, heated directly with hot air, or pierced. Keep sand/Class-D extinguisher nearby.",
+      "safety_warning_ar": "تحذير حريق حرج: ممنوع تسخين البطارية المنتفخة بالهوت إير أو ثنيها أو ضغطها أبداً."
+    },
+    {
+      "id": "flt_phone_charging_port_ic",
+      "category": "Smartphone",
+      "subsystem": "Charging Port & PD IC",
+      "severity": "MEDIUM",
+      "complexity": "MEDIUM",
+      "estimated_minutes": 40,
+      "title_en": "No Charging, Loose USB-C/Lightning Port, Moisture Alert, or 0.00A–0.05A Draw",
+      "title_ar": "توقف الشحن أو تخلخل السوكت أو تنبيه رطوبة أو سحب 0.00A–0.05A",
+      "visual_cues_en": [
+        "Lint compacted deep inside USB-C/Lightning port",
+        "Bent or blackened gold pins inside charging receptacle",
+        "Green oxidation around port rim or burn marks on pin A4/B9"
+      ],
+      "visual_cues_ar": [
+        "تراكم أتربة وألياف مضغوطة داخل مدخل الشحن",
+        "اعوجاج أو اسوداد في أطراف النحاس داخل سوكت الشحن",
+        "أكسدة خضراء أو أثر احتراق حول فتحة USB-C أو Lightning"
+      ],
+      "symptoms_en": ["not charging", "loose charger", "slow charging", "moisture detected", "usb not recognized", "charging 0.00a"],
+      "symptoms_ar": ["لا يشحن", "سوكت مهزوز", "شحن بطيء", "رطوبة في منفذ الشحن", "لا يتصل بالكمبيوتر", "لا يسحب شحن"],
+      "keywords": ["charging", "usb-c", "lightning", "port", "tristar", "hydra", "moisture", "slow charge", "شحن", "سوكت", "رطوبة", "فلاتة شحن"],
+      "probable_causes_en": [
+        "Mechanical wear/debris or fractured solder joints on USB-C receptacle",
+        "Corroded charging sub-board / flex cable thermistor causing moisture warning",
+        "Blown Charging IC (Tristar/Hydra on Apple, OVP/PMI/BQ on Android) from cheap car charger spike"
+      ],
+      "probable_causes_ar": [
+        "أوساخ مضغوطة أو فك لحامات سوكت الشحن من كثرة الاستخدام",
+        "تلف بوردة الشحن السفلية أو مقاومة الحرارة مما يظهر رسالة الرطوبة",
+        "تلف آيسي الشحن (Tristar/Hydra في آيفون أو OVP/PMI في أندرويد) بسبب شاحن غير أصلي"
+      ],
+      "bench_tests_en": [
+        "Inspect port under microscope and gently remove compacted lint with non-conductive pick.",
+        "Measure VBUS (5V/9V/20V PD negotiation), CC1/CC2, and D+/D- diode readings on port tester.",
+        "Check USB-C ammeter behavior (steady 0.45A stuck often indicates Tristar/Hydra fault)."
+      ],
+      "bench_tests_ar": [
+        "تنظيف السوكت من الأتربة تحت الميكروسكوب بأداة غير موصلة أولاً.",
+        "فحص خطوط VBUS وCC1/CC2 وD+/D- باستخدام أداة قياس الممانعة.",
+        "مراقبة سحب الأمبير (ثبات السحب عند 0.45A دون إقلاع يشير غالباً إلى آيسي الشحن)."
+      ],
+      "repair_procedure_en": [
+        "Clean port first before quoting hardware replacement.",
+        "Replace sub-board or modular charging flex assembly and inspect FPC socket.",
+        "If VBUS is present on board but no charge current, replace OVP / Charging IC."
+      ],
+      "repair_procedure_ar": [
+        "فحص وتنظيف المنفذ قبل تسعير تغيير فلاتة الشحن.",
+        "استبدال فلاتة الشحن السفلية أو لحام سوكت USB-C أصلي وفحص السوكت العلوي.",
+        "في حال وصول 5 فولت للبوردة دون شحن البطارية، يتم فحص واستبدال OVP أو آيسي الشحن."
+      ],
+      "required_tools": ["USB-C Ammeter", "Charging Dock Tester", "Microscope", "Hot Air Station", "Solder Wick & Flux"],
+      "recommended_part_ids": ["prt_iphone_charging_port", "prt_samsung_charging_board", "prt_xiaomi_charging_board", "prt_ic_microsoldering"],
+      "safety_warning_en": "Do not apply 9V/20V PD chargers into a visibly burnt/shorted port before checking CC lines for short to VBUS.",
+      "safety_warning_ar": "لا تقم بتوصيل شاحن سريع قبل التأكد من عدم وجود قصر بين خط الـ VBUS وخطوط البيانات CC."
+    },
+    {
+      "id": "flt_phone_vdd_main_short",
+      "category": "Smartphone",
+      "subsystem": "Main Logic Board Power Rail",
+      "severity": "HIGH",
+      "complexity": "HARD",
+      "estimated_minutes": 120,
+      "title_en": "Dead Motherboard / Primary Power Rail (VDD_MAIN / VPH_PWR) Short Circuit",
+      "title_ar": "جهاز فاصل باور تماماً / قصر (شورت) على خط التغذية الرئيسي VDD_MAIN",
+      "visual_cues_en": [
+        "Device completely dead with intact exterior glass",
+        "Liquid residue or discolored RF shield tape",
+        "Burnt/cracked SMD ceramic capacitor near PMIC or backlight coil"
+      ],
+      "visual_cues_ar": [
+        "الجهاز فاصل باور تماماً مع سلامة الشاشة خارجياً",
+        "آثار سوائل أو تغير لون ملصقات الحماية الداخلية",
+        "مكثف سيراميكي محترق أو متشقق قرب آيسي الباور"
+      ],
+      "symptoms_en": ["dead phone", "won't turn on", "no power", "short circuit", "gets hot immediately", "high current draw"],
+      "symptoms_ar": ["فاصل باور", "لا يفتح نهائياً", "شورت بالبوردة", "يسخن فوراً عند توصيل البطارية", "سحب عالي"],
+      "keywords": ["dead", "no power", "short", "vdd_main", "vph_pwr", "pmic", "motherboard", "logic board", "فاصل باور", "شورت", "بوردة", "مازربورد"],
+      "probable_causes_en": [
+        "Shorted filter capacitor on VDD_MAIN / VBAT / VPH_PWR primary power rail",
+        "Shorted PMIC, RF Power Amplifier, or display boost IC connected to main battery bus",
+        "Cracked solder balls under sandwiched dual-layer logic board after hard drop"
+      ],
+      "probable_causes_ar": [
+        "تلف أو قصر (شورت) في مكثف على خط التغذية الرئيسي VDD_MAIN / VPH_PWR",
+        "تلف آيسي الباور الرئيسي PMIC أو مضخم الشبكة المتصل مباشرة بخط البطارية",
+        "انفصال نقاط لحام البوردة ذات الطبقتين (Sandwich Board) نتيجة سقطة قوية"
+      ],
+      "bench_tests_en": [
+        "Connect DC PSU at 4.0V / 2.0A limit: immediate full current before pressing power = primary rail short.",
+        "Measure diode mode on VBAT and VDD_MAIN against ground (< 0.020V confirms dead short).",
+        "Use thermal camera or rosin flux smoke to pinpoint the exact heating component at <= 1.5V–2.0V injection."
+      ],
+      "bench_tests_ar": [
+        "توصيل الباور سبلاي عند 4.0 فولت وحد 2 أمبير: السحب الكامل قبل الضغط على زر الباور يؤكد شورت خط رئيسي.",
+        "قياس الممانعة على خط البطارية والخط الرئيسي (قراءة أقل من 0.020 تعني شورت صريح).",
+        "استخدام الكاميرا الحرارية أو الفلكس/الرجينة مع حقن جهد آمن 1.5 فولت لتحديد المكثف المسبب للسخونة."
+      ],
+      "repair_procedure_en": [
+        "Isolate peripherals (screen, cameras, sub-board) before diagnosing bare motherboard.",
+        "Remove shorted SMD capacitor and replace with matching rated voltage capacitance.",
+        "Always check secondary LDO rails before reassembly and run 15-minute burn-in test."
+      ],
+      "repair_procedure_ar": [
+        "فصل جميع الملحقات (الشاشة، الكاميرات، الفلاتات) لاختبار البوردة منفردة.",
+        "رفع المكثف التالف وتعويضه بمكثف بنفس القيمة والفولتية.",
+        "فحص جميع خطوط الخرج الثانوية بعد إزالة الشورت وعمل اختبار استقرار قبل التسليم."
+      ],
+      "required_tools": ["DC Bench Power Supply", "Thermal Camera / Rosin", "Microscope", "Hot Air Rework", "Multimeter"],
+      "recommended_part_ids": ["prt_ic_microsoldering"],
+      "safety_warning_en": "Never inject more than 1.2V–1.5V directly onto low-voltage CPU/NAND lines; verify which rail is shorted first.",
+      "safety_warning_ar": "ممنوع حقن جهد أعلى من 1.2 فولت على خطوط المعالج أو الذاكرة؛ حدد الخط المصاب أولاً."
+    },
+    {
+      "id": "flt_phone_liquid_damage",
+      "category": "Smartphone",
+      "subsystem": "Liquid / Corrosion Rescue",
+      "severity": "CRITICAL",
+      "complexity": "HARD",
+      "estimated_minutes": 150,
+      "title_en": "Liquid / Water Ingress, Saltwater Corrosion & Oxidized FPCs",
+      "title_ar": "تلف سوائل أو مياه مالحة وأكسدة بالبوردة والكونكتورات",
+      "visual_cues_en": [
+        "Red/pink triggered LCI liquid contact indicator stickers",
+        "Condensation droplets inside rear or front camera glass",
+        "Green/white crusty galvanic oxidation on board shields and flex sockets"
+      ],
+      "visual_cues_ar": [
+        "تحول مؤشر السوائل الداخلي LCI للون الأحمر أو الوردي",
+        "تكثف بخار ماء أو قطرات داخل عدسات الكاميرا",
+        "تكلسات خضراء أو بيضاء (جنزارة) حول الكونكتورات وأغطية البوردة"
+      ],
+      "symptoms_en": ["water damage", "dropped in water", "liquid spill", "no backlight after water", "bootloop after water", "foggy camera"],
+      "symptoms_ar": ["وقع في الماء", "تلف سوائل", "شاشة مظلمة بعد المياه", "ضباب بالكاميرا", "لا يشحن بعد البلل"],
+      "keywords": ["water", "liquid", "wet", "corrosion", "rust", "ultrasonic", "مياه", "ماء", "سوائل", "بلل", "أكسدة"],
+      "probable_causes_en": [
+        "Electrochemical corrosion bridging high-voltage backlight anode pins to ground",
+        "Eaten copper traces or open-circuit resistors under RF shields",
+        "Damaged earpiece / Face ID flood illuminator flex from top speaker ingress"
+      ],
+      "probable_causes_ar": [
+        "تآكل كهربائي وتلامس بين مسارات الفولت العالي والأرضي (خاصة الإضاءة)",
+        "تآكل المقاومات والملفات أسفل الأغطية المعدنية على البوردة",
+        "تلف فلاتة السماعة العلوية وحساسات Face ID بسبب دخول المياه من السماعة"
+      ],
+      "bench_tests_en": [
+        "DO NOT plug charger in. Open device immediately and disconnect battery.",
+        "Inspect both sides of board and every flex connector under 20x–40x magnification.",
+        "Remove corroded shields carefully before ultrasonic cleaning and measure corroded pads."
+      ],
+      "bench_tests_ar": [
+        "ممنوع توصيل الشاحن نهائياً. افتح الجهاز وافصل البطارية فوراً.",
+        "فحص وجهي البوردة وجميع فلاتات التوصيل تحت الميكروسكوب.",
+        "تنظيف الأكسدة بالكحول أو الغسيل بالألتراسونيك مع إعادة بناء النقاط المتآكلة."
+      ],
+      "repair_procedure_en": [
+        "Clean corrosion using 99% IPA brush or ultrasonic bath (never submerge microphones/barometers/cameras).",
+        "Re-tin darkened pads with low-temp leaded solder and replace corroded passives.",
+        "Document pre-repair High-Risk Data Rescue Liability disclaimer before work begins."
+      ],
+      "repair_procedure_ar": [
+        "تنظيف البوردة بالكحول 99% وحوض الألتراسونيك (دون غمر الكاميرات أو المايكات).",
+        "إعادة تلحيم المسارات المؤكسدة وتبديل القطع المتآكلة.",
+        "تفعيل إقرار المخاطرة العالية لإنقاذ البيانات في درع المسؤولية قبل البدء."
+      ],
+      "required_tools": ["Ultrasonic Cleaner", "99% Isopropyl Alcohol", "Microscope", "Jumper Wire 0.01mm", "UV Solder Mask"],
+      "recommended_part_ids": ["prt_ic_microsoldering", "prt_iphone_battery", "prt_samsung_battery"],
+      "safety_warning_en": "Data loss risk is high on liquid-damaged logic boards; prioritize board stabilization over cosmetic parts until boot/backup succeeds.",
+      "safety_warning_ar": "مخاطر فقدان البيانات عالية في أجهزة السوائل؛ ركز على استقرار البوردة وسحب البيانات أولاً."
+    },
+    {
+      "id": "flt_phone_backglass_camera_lens",
+      "category": "Smartphone",
+      "subsystem": "Rear Housing & Optics",
+      "severity": "LOW",
+      "complexity": "MEDIUM",
+      "estimated_minutes": 60,
+      "title_en": "Shattered Rear Back Glass, Cracked Camera Lens, or Blurry OIS Focus",
+      "title_ar": "كسر الزجاج الخلفي أو عدسة الكاميرا أو اهتزاز/ضبابية التركيز OIS",
+      "visual_cues_en": [
+        "Cracked back panel glass exposing wireless charging coil",
+        "Missing or shattered rear sapphire camera bezel glass",
+        "Dust specks or smudges directly on camera sensor glass"
+      ],
+      "visual_cues_ar": [
+        "تهشم الزجاج الخلفي وظهور ملف الشحن اللاسلكي",
+        "كسر زجاج عدسة الكاميرا الخلفية أو سقوطه",
+        "تجمع أتربة أو خدوش على سطح العدسة الداخلية"
+      ],
+      "symptoms_en": ["broken back glass", "cracked back", "camera blurry", "camera lens broken", "wireless charging failed", "shaking camera"],
+      "symptoms_ar": ["ظهر مكسور", "باغة خلفية", "عدسة مكسورة", "الكاميرا تهتز", "شحن لاسلكي لا يعمل"],
+      "keywords": ["back glass", "rear glass", "housing", "camera lens", "ois", "wireless coil", "ظهر", "زجاج خلفي", "كاميرا", "عدسة"],
+      "probable_causes_en": [
+        "Impact fracture to rear glass or camera cover ring",
+        "Glass dust penetrating exposed OIS camera module causing focus jam or black dots",
+        "Torn NFC / MagSafe wireless charging coil flex during back impact"
+      ],
+      "probable_causes_ar": [
+        "كسر مباشر في الزجاج الخلفي أو إطار عدسات الكاميرا",
+        "دخول زجاج مفتت لملفات التثبيت البصري OIS مما يعطل التركيز التلقائي",
+        "قطع في ملف الشحن اللاسلكي أو شريط NFC أسفل الزجاج"
+      ],
+      "bench_tests_en": [
+        "Test 0.5x / 1x / 3x camera focus on white wall to detect sensor dust spots before sealing.",
+        "Test Qi wireless charging coil and NFC tap response.",
+        "Inspect waterproof frame gasket integrity."
+      ],
+      "bench_tests_ar": [
+        "اختبار الكاميرات (0.5x / 1x / 3x) على خلفية بيضاء للتأكد من خلو السنسور من البقع.",
+        "اختبار الشحن اللاسلكي وNFC قبل التقفيل النهائي.",
+        "تنظيف الإطار وإعادة لاصق مقاومة الأتربة."
+      ],
+      "repair_procedure_en": [
+        "Protect exposed camera sensors immediately with ESD tape.",
+        "Use laser back-glass machine or controlled heat + pry with wireless coil removed/shielded.",
+        "Seal with B7000/T7000 or OEM pre-cut adhesive gasket and clamp evenly."
+      ],
+      "repair_procedure_ar": [
+        "تغطية عدسات الكاميرا بشريط حماية فوراً لمنع خدش السنسور.",
+        "استخدام ماكينة الليزر أو حرارة متوازنة لفصل الزجاج دون إتلاف ملف الشحن اللاسلكي.",
+        "استخدام لاصق مخصص ومكبس لتقفيل الظهر الخلفي بدون فراغات."
+      ],
+      "required_tools": ["Laser Back Glass Machine / Heat Pad", "ESD Camera Covers", "Cold Clamp Press", "Cleanroom Swabs"],
+      "recommended_part_ids": ["prt_iphone_back_glass", "prt_huawei_oppo_back_glass"],
+      "safety_warning_en": "Laser beams and hot glass shards can destroy camera CMOS sensors and puncture wireless charging ribbons; remove motherboard or shield sensitive zones when feasible.",
+      "safety_warning_ar": "أشعة الليزر وتطاير الزجاج قد يدمران حساس الكاميرا؛ يفضل عزل الكاميرات أو فكها قبل العمل."
+    },
+    {
+      "id": "flt_phone_baseband_audio_biometric",
+      "category": "Smartphone",
+      "subsystem": "Baseband / Audio / Biometrics",
+      "severity": "HIGH",
+      "complexity": "HARD",
+      "estimated_minutes": 110,
+      "title_en": "No Service / Missing IMEI, Audio IC Fault, or Face ID / Biometric Failure",
+      "title_ar": "جاري البحث / اختفاء IMEI أو عطل آيسي الصوت أو توقف Face ID",
+      "visual_cues_en": [
+        "Coaxial antenna snap connector popped off or pinched",
+        "Earpiece speaker mesh clogged or damp",
+        "Bent SIM tray frame area"
+      ],
+      "visual_cues_ar": [
+        "خلع أو ضغط سلك الإريال الهوائي الداخلي",
+        "انسداد أو آثار رطوبة على شبكة سماعة المكالمات",
+        "انحناء بالإطار حول بيت الخط SIM"
+      ],
+      "symptoms_en": ["no service", "searching", "imei missing", "face id not available", "speaker greyed out", "mic not working", "no wifi bluetooth"],
+      "symptoms_ar": ["لا توجد خدمة", "جاري البحث", "اختفاء الإيمي", "فيس آي دي لا يعمل", "المايك لا يعمل", "واي فاي لا يعمل"],
+      "keywords": ["baseband", "no service", "imei", "modem", "face id", "audio ic", "wifi", "شبكة", "ايمي", "صوت", "بصمة", "واي فاي"],
+      "probable_causes_en": [
+        "Detached RF coax cable or damaged antenna coupler",
+        "Broken pads under Baseband CPU / PMIC on sandwiched motherboard",
+        "Water-damaged Flood Illuminator / Dot Projector flex (Face ID) or broken C12/C13 Audio IC pad"
+      ],
+      "probable_causes_ar": [
+        "فصل سلك الشبكة الهوائي أو تلف موصل الإشارة",
+        "انقطاع مسارات آيسي الشبكة Baseband أسفل المعالج أو بين طبقات البوردة",
+        "تلف فلاتة البصمة Face ID بالرطوبة أو مسار آيسي الصوت"
+      ],
+      "bench_tests_en": [
+        "Dial *#06# and inspect Settings > About for Modem Firmware version.",
+        "Test voice memo record button (greyed out = Audio IC / codec trace break).",
+        "On Face ID, test flood illuminator IR pulse and dot projector diode readings with programmer."
+      ],
+      "bench_tests_ar": [
+        "طلب #06#* وفحص وجود إصدار المودم في الإعدادات للتأكد من عمل Baseband.",
+        "اختبار زر التسجيل الصوتي (توقف الزر يعني غالباً عطل آيسي الصوت أو مسار المايك).",
+        "فحص ممانعة دوت بروجكتور وحساس الإضاءة لجهاز Face ID بالمبرمجة."
+      ],
+      "repair_procedure_en": [
+        "Check antenna flexes and SIM reader pins before board-level intervention.",
+        "Split/reball sandwich interposer or run 0.01mm jumper trace under Audio IC.",
+        "For Face ID, tag-on flex / crystal repair preserves original paired dot projector."
+      ],
+      "repair_procedure_ar": [
+        "فحص فلاتات الهوائي وبيت الخط قبل فك البوردة.",
+        "إعادة شبلنة طبقات البوردة أو تعويض المسارات المقطوعة بسلك 0.01 مم.",
+        "في Face ID يتم إصلاح الفلاتة أو نقل الكريستالة الأصلية للحفاظ على الاقتران."
+      ],
+      "required_tools": ["Sandwich Preheater", "Face ID Programmer", "RF Analyzer", "Microscope", "0.01mm Jumper Wire"],
+      "recommended_part_ids": ["prt_ic_microsoldering"],
+      "safety_warning_en": "Do not replace paired biometric components (Face ID / Touch ID home flex) with uncalibrated donors or biometric unlock will permanently fail.",
+      "safety_warning_ar": "لا تستبدل مكونات البصمة المقترنة بالمصنع دون نقل/برمجة القطع الأصلية وإلا ستتعطل البصمة نهائياً."
+    },
+    {
+      "id": "flt_laptop_usbc_no_power",
+      "category": "Laptop",
+      "subsystem": "USB-C PD & Power Delivery",
+      "severity": "HIGH",
+      "complexity": "HARD",
+      "estimated_minutes": 95,
+      "title_en": "Laptop Not Powering On / USB-C Stuck at 5V (0.05A–0.20A)",
+      "title_ar": "لابتوب فاصل باور / منفذ USB-C ثابت على 5 فولت دون انتقال إلى 20 فولت",
+      "visual_cues_en": [
+        "Wobbly or dark burnt USB-C charging port",
+        "No charging LED near MagSafe or Type-C port",
+        "Dry spilled residue around motherboard edge near PD controller"
+      ],
+      "visual_cues_ar": [
+        "تخلخل أو سواد داخل منفذ الشحن Type-C",
+        "انطفاء لمبة الشحن بجانب المنفذ",
+        "آثار سوائل قديمة أو أكسدة قرب آيسي الباور/USB-C"
+      ],
+      "symptoms_en": ["laptop dead", "5v usb-c", "not charging laptop", "cd3217", "no power macbook", "battery not detected"],
+      "symptoms_ar": ["لابتوب فاصل", "لا يشحن لابتوب", "شاحن ثابت 5 فولت", "ماك بوك لا يعمل"],
+      "keywords": ["laptop", "macbook", "thinkpad", "usb-c", "5v", "20v", "cd3217", "cd3215", "pd controller", "no power", "لابتوب", "ماك بوك", "فاصل باور"],
+      "probable_causes_en": [
+        "Defective USB-C Power Delivery controller (CD3215/CD3217/TPS6598x) blocking 20V handshake",
+        "Corrupted T2/M-series/EC ROM SPI flash preventing PD boot",
+        "Shorted PPBUS_G3H / B+ main rail capacitor or high-side MOSFET"
+      ],
+      "probable_causes_ar": [
+        "تلف منظم توصيل الطاقة USB-C PD (مثل CD3217) مما يمنع ارتفاع الجهد لـ 20 فولت",
+        "تلف ملف السوفت الخاص بشريحة EC أو T2 SPI ROM",
+        "شورت على خط الباور الرئيسي PPBUS_G3H أو B+ أو الموسفت"
+      ],
+      "bench_tests_en": [
+        "Measure USB-C ammeter voltage & current: 5V 0.05A–0.35A vs 20V 0.00A cycling.",
+        "Measure PPBUS_G3H / B+ voltage and resistance to ground with charger disconnected.",
+        "Check CC1/CC2 & LDO 3V3 / 1V5 rails on each USB-C PD chip."
+      ],
+      "bench_tests_ar": [
+        "قراءة الجهد والأمبير على عداد USB-C (5V مقارنة بـ 20V متقطع).",
+        "قياس جهد وممانعة الخط الرئيسي PPBUS_G3H / B+ مع الأرضي بعد فصل الشاحن.",
+        "فحص خطوط تغذية آيسي USB-C PD (جهود 3.3V و 1.5V)."
+      ],
+      "repair_procedure_en": [
+        "Disconnect internal battery before probing board.",
+        "Replace modular USB-C daughterboard or solder exact matching PD controller / Type-C connector.",
+        "Verify 20V negotiation and steady battery charging current."
+      ],
+      "repair_procedure_ar": [
+        "فصل البطارية الداخلية أولاً قبل قياس البوردة.",
+        "استبدال فلاتة USB-C الفرعية أو تغيير شريحة PD / السوكت الملحوم.",
+        "التأكد من ارتفاع الشحن إلى 20 فولت واستقرار شحن البطارية."
+      ],
+      "required_tools": ["USB-C PD Analyzer", "Microscope", "BGA Hot Air Station", "Leaded Solder Paste", "Multimeter"],
+      "recommended_part_ids": ["prt_laptop_usbc", "prt_macbook_battery", "prt_ic_microsoldering"],
+      "safety_warning_en": "Always unplug both AC charger and internal battery connector before disconnecting eDP LCD cable or backlight driver will blow.",
+      "safety_warning_ar": "يجب فصل البطارية والشاحن معاً قبل لمس كابل الشاشة eDP وإلا سيحترق خط الإضاءة فوراً."
+    },
+    {
+      "id": "flt_laptop_display_edp_backlight",
+      "category": "Laptop",
+      "subsystem": "LCD / eDP Backlight & Hinges",
+      "severity": "MEDIUM",
+      "complexity": "MEDIUM",
+      "estimated_minutes": 75,
+      "title_en": "Cracked Laptop Panel, Black Screen with Faint Image (No Backlight), or Flexgate",
+      "title_ar": "كسر شاشة اللابتوب أو إضاءة باهتة جداً (عطل باكلابت) أو تلف فلاتة Flexgate",
+      "visual_cues_en": [
+        "Vertical colored bar or black shatter lines on IPS/Retina LCD",
+        "Faint desktop image visible only under bright flashlight",
+        "Display goes dark past 45-degree hinge opening angle",
+        "Cracked plastic hinge bezel pulling corner of LCD frame"
+      ],
+      "visual_cues_ar": [
+        "شروخ أو أعمدة ملونة على شاشة اللابتوب",
+        "صورة باهتة جداً تظهر عند تسليط كشاف على الشاشة",
+        "انطفاء الشاشة عند فتح المفصلة بزاوية أكبر من 45 درجة",
+        "كسر في إطار المفصلات يضغط على زاوية الشاشة"
+      ],
+      "symptoms_en": ["cracked laptop screen", "no backlight laptop", "faint image", "flickers when moving lid", "broken hinge", "external monitor works"],
+      "symptoms_ar": ["شاشة لابتوب مكسورة", "الشاشة مظلمة", "تطفي عند تحريك الغطاء", "كسر مفصلة", "تعمل على شاشة خارجية"],
+      "keywords": ["laptop screen", "edp", "backlight", "hinge", "flexgate", "retinalcd", "faint image", "شاشة لابتوب", "مفصلة", "إضاءة"],
+      "probable_causes_en": [
+        "Physical LCD matrix fracture from keyboard object closure",
+        "Blown eDP backlight fuse or damaged LP8550/backlight boost IC",
+        "Fatigued eDP/Flexgate ribbon cable inside hinge channel"
+      ],
+      "probable_causes_ar": [
+        "انضغاط أو كسر الشاشة الداخلية بسبب إغلاق الغطاء على جسم صلب",
+        "احتراق فيوز الإضاءة eDP أو تلف آيسي رفع جهد الإضاءة",
+        "تمزق فلاتة الشاشة داخل مسار المفصلة (Flexgate)"
+      ],
+      "bench_tests_en": [
+        "Connect external HDMI/USB-C monitor to confirm GPU & motherboard boot cleanly.",
+        "Shine bright flashlight through LCD to distinguish no-image vs no-backlight.",
+        "Measure backlight anode voltage (25V–50V) and fuse continuity on eDP connector."
+      ],
+      "bench_tests_ar": [
+        "توصيل شاشة خارجية عبر HDMI/USB-C للتأكد من سلامة كارت الشاشة والبوردة.",
+        "تسليط ضوء قوي على الشاشة للتمييز بين غياب الصورة وغياب الإضاءة فقط.",
+        "قياس فيوز الإضاءة وجهد أنود الباكلايت على كونكتور الشاشة eDP."
+      ],
+      "repair_procedure_en": [
+        "Disconnect battery completely before unplugging eDP flex.",
+        "On Windows laptops match exact 30/40-pin eDP connector & resolution; on MacBooks replace full lid assembly.",
+        "Reinforce broken hinge brass inserts with 2-part epoxy before mounting screen."
+      ],
+      "repair_procedure_ar": [
+        "فصل البطارية قبل فك كابل الشاشة eDP نهائياً.",
+        "مطابقة عدد بنات الكابل (30/40-pin) والدقة في لابتوب ويندوز، أو استبدال وحدة الشاشة كاملة في ماك بوك.",
+        "تدعيم قواعد المفصلات المكسورة قبل تركيب الشاشة الجديدة."
+      ],
+      "required_tools": ["ESD Spudger", "Torx/Phillips Precision Set", "External HDMI Monitor", "Multimeter"],
+      "recommended_part_ids": ["prt_macbook_display_m1", "prt_macbook_display_m2_m3", "prt_windows_laptop_lcd"],
+      "safety_warning_en": "Hot-plugging an eDP screen while the battery is connected regularly shorts 20V/40V backlight pins directly into the CPU.",
+      "safety_warning_ar": "تركيب أو نزع فلاتة الشاشة والبطارية موصلة قد يسبب تماساً يدمر المعالج مباشرة."
+    },
+    {
+      "id": "flt_laptop_keyboard_thermal",
+      "category": "Laptop",
+      "subsystem": "Keyboard, Liquid Spill & Cooling",
+      "severity": "MEDIUM",
+      "complexity": "MEDIUM",
+      "estimated_minutes": 65,
+      "title_en": "Sticky/Dead Keys, Keyboard Short Preventing Boot, or Fan Overheating",
+      "title_ar": "تعطل مفاتيح الكيبورد أو قصر زر الباور بالكيبورد أو سخونة المروحة",
+      "visual_cues_en": [
+        "Crusty coffee/juice residue between keycaps",
+        "Thick dust blanket clogging heatsink fins",
+        "Swollen trackpad lifting above palmrest"
+      ],
+      "visual_cues_ar": [
+        "آثار سوائل أو لزوجة أسفل أزرار الكيبورد",
+        "انسداد فتحات التهوية وتراكم وبر كثيف على المشتت",
+        "ارتفاع التاتش باد عن مستوى مسند اليد"
+      ],
+      "symptoms_en": ["keys not typing", "repeating key", "power button not working", "fan loud", "thermal shutdown", "overheating laptop"],
+      "symptoms_ar": ["أزرار لا تعمل", "زر يكتب لوحده", "مروحة صوتها عالي", "الجهاز يسخن ويفصل", "تاتش باد لا يعمل"],
+      "keywords": ["keyboard", "overheating", "fan", "thermal paste", "keycap", "palmrest", "trackpad", "كيبورد", "سخونة", "مروحة", "معجون حراري"],
+      "probable_causes_en": [
+        "Liquid ingress inside scissor-switch membrane shorting integrated power key trace",
+        "Desiccated thermal paste and dust mat blocking CPU/GPU copper heatpipe airflow",
+        "Swollen battery pressing upward against trackpad click dome"
+      ],
+      "probable_causes_ar": [
+        "دخول سوائل لغشاء الكيبورد مما يسبب قصر خط زر الباور المدمج",
+        "جفاف المعجون الحراري وانسداد المشتت النحاسي بالأتربة",
+        "انتفاخ البطارية وضغطها المباشر على التاتش باد من الأسفل"
+      ],
+      "bench_tests_en": [
+        "Unplug keyboard ribbon and jump motherboard power pads to test if stuck key blocked boot.",
+        "Monitor CPU package temperatures under load (> 95C thermal throttling confirms dry TIM/clogged fan).",
+        "Verify fan PWM tachometer spin speed."
+      ],
+      "bench_tests_ar": [
+        "فصل فلاتة الكيبورد وتشغيل البوردة من نقاط الباور للتأكد من عدم تعليق الكيبورد لزر الإغلاق.",
+        "مراقبة حرارة المعالج تحت الضغط (أكثر من 95 درجة تؤكد الحاجة لتغيير المعجون الحراري وتنظيف المروحة).",
+        "اختبار سرعة دوران المروحة."
+      ],
+      "repair_procedure_en": [
+        "Inspect battery first if trackpad cannot click cleanly.",
+        "Clean copper heatsink, replace dried paste with PTM7950/high-conductivity thermal compound, and flush dust.",
+        "Replace full keyboard or palmrest topcase assembly when plastic rivets are fused."
+      ],
+      "repair_procedure_ar": [
+        "فحص البطارية أولاً إذا كان التاتش باد لا يضغط.",
+        "تنظيف المشتت وتجديد المعجون الحراري وتنظيف المروحة بالكامل.",
+        "استبدال الكيبورد أو مسند اليد العلوي Palmrest في الأجهزة المدمجة."
+      ],
+      "required_tools": ["Thermal Paste / PTM7950", "Air Blower", "Isopropyl 99%", "Precision Drivers"],
+      "recommended_part_ids": ["prt_laptop_keyboard", "prt_windows_laptop_battery", "prt_macbook_battery"],
+      "safety_warning_en": "Hold fan blades still when using compressed air to avoid overspinning bearings or generating back-EMF voltage into motherboard.",
+      "safety_warning_ar": "ثبّت ريش المروحة أثناء النفخ بالهواء لمنع تلف الرولمان أو توليد تيار عكسي على البوردة."
+    },
+    {
+      "id": "flt_tv_no_backlight_led",
+      "category": "TV",
+      "subsystem": "LED Backlight & Driver",
+      "severity": "HIGH",
+      "complexity": "MEDIUM",
+      "estimated_minutes": 110,
+      "title_en": "TV Sound Works with Dark/Blue Screen (Open LED Backlight Strips)",
+      "title_ar": "تلفاز به صوت بدون صورة (أو إضاءة مزرقة/باهتة) — عطل مساطر ليدات LED",
+      "visual_cues_en": [
+        "Faint logo or menu visible with flashlight held at screen angle",
+        "Noticeable purple/blue tint across screen white areas",
+        "Dark corner or horizontal band dimness while remaining LEDs glow"
+      ],
+      "visual_cues_ar": [
+        "صورة باهتة جداً تظهر بالكشاف مع وجود صوت طبيعي",
+        "لون أزرق أو بنفسجي واضح على الخلفيات البيضاء",
+        "منطقة أو شريط معتم في الشاشة بسبب احتراق بعض الليدات"
+      ],
+      "symptoms_en": ["tv sound no picture", "tv screen dark", "tv blue tint", "led strip burnt", "backlight blinks once"],
+      "symptoms_ar": ["التلفزيون فيه صوت بس", "شاشة تلفزيون سوداء", "إضاءة زرقاء", "ليدات محروقة", "تومض وتفصل"],
+      "keywords": ["tv", "backlight", "led strip", "sound no picture", "blue tint", "تلفاز", "تلفزيون", "صوت بدون صورة", "ليدات", "باكلايت"],
+      "probable_causes_en": [
+        "One or more series-wired backlight LEDs went open-circuit triggering PSU protection shutdown",
+        "Phosphor coating degraded causing purple/blue light output",
+        "Constant-current LED boost driver MOSFET failure"
+      ],
+      "probable_causes_ar": [
+        "احتراق ليد أو أكثر في المساطر الموصلة على التوالي مما يفعل حماية الباور",
+        "تلف طبقة الفوسفور فوق الليدات مما يقلب لون الإضاءة للأزرق",
+        "عطل في دائرة رفع جهد الليدات على كارت الباور"
+      ],
+      "bench_tests_en": [
+        "Test backlight connector with an isolated LED Backlight Tester (read total string voltage vs rated).",
+        "Shine flashlight on LCD during playback: visible image proves LCD + T-Con + Mainboard work.",
+        "Measure LED+ / LED- spike at power-on."
+      ],
+      "bench_tests_ar": [
+        "اختبار فيشة الليدات بجهاز LED Tester لقراءة الفولت الإجمالي والتأكد من سلامة المساطر.",
+        "تسليط كشاف على الشاشة أثناء التشغيل: ظهور الصورة يثبت سلامة البانل والمين بورد.",
+        "قياس جهد الخرج على أطراف LED+ / LED- لحظة التشغيل."
+      ],
+      "repair_procedure_en": [
+        "Remove bezel and lift large glass LCD panel flat using dual suction cups onto padded surface.",
+        "Replace the COMPLETE set of LED backlight strips (never mix old & new strips).",
+        "Dial down service-menu / power-board current limit ~15% to double lifespan."
+      ],
+      "repair_procedure_ar": [
+        "فك الإطار ورفع البانل الزجاجي بشفاطات مزدوجة على سطح مستوٍ ومبطن.",
+        "استبدال طقم مساطر الليدات بالكامل (وليس مسطرة واحدة).",
+        "تقليل تيار الإضاءة بنسبة ~15% من السيرفس مود أو الباور لإطالة عمر الليدات الجديدة."
+      ],
+      "required_tools": ["Dual Suction Cups (Large)", "LED Backlight Tester", "Wide ESD Spudger", "Flat Worktable"],
+      "recommended_part_ids": ["prt_tv_led_strips", "prt_tv_power_board"],
+      "safety_warning_en": "HIGH RISK LCD PANEL FRACTURE & CAPACITOR SHOCK: 43–75 inch bare glass panels crack with slightest twist; discharge 400V primary PSU capacitor before touching.",
+      "safety_warning_ar": "خطورة عالية لكسر البانل وصدمة كهربائية: فرّغ مكثف الـ 400 فولت بكارت الباور ولا تلوِ البانل الزجاجي أبداً."
+    },
+    {
+      "id": "flt_tv_tcon_psu_standby",
+      "category": "TV",
+      "subsystem": "T-Con & Power Supply SMPS",
+      "severity": "HIGH",
+      "complexity": "MEDIUM",
+      "estimated_minutes": 80,
+      "title_en": "TV No Standby LED / Clicking Relay OR Vertical Lines / Double Image (T-Con)",
+      "title_ar": "التلفاز لا يعمل تماماً (عطل كارت باور) أو خطوط وازدواج صورة (كارت T-Con)",
+      "visual_cues_en": [
+        "Standby red LED completely off or blinking fault code",
+        "Bulging/leaking electrolytic capacitors on power board",
+        "Vertical multi-color lines, half black/white split, or double-image jitter"
+      ],
+      "visual_cues_ar": [
+        "انطفاء لمبة الاستعداد الحمراء تماماً أو وميض كود خطأ",
+        "انتفاخ أو تسريب في المكثفات الكيميائية بكارت الباور",
+        "خطوط عمودية ملونة أو انقسام نصف الشاشة أو ازدواج الصورة"
+      ],
+      "symptoms_en": ["tv dead", "no standby light", "tv clicking", "vertical lines tv", "double image", "half screen"],
+      "symptoms_ar": ["تلفزيون فاصل باور", "لمبة حمراء لا تضيء", "خطوط طولية بالتلفزيون", "ازدواج صورة", "نصف شاشة"],
+      "keywords": ["t-con", "tcon", "power board", "tv dead", "vertical lines", "standby", "كارت باور", "تيكون", "خطوط", "ازدواج صورة"],
+      "probable_causes_en": [
+        "Blown main fuse, shorted bridge rectifier, or swollen secondary filter caps on SMPS power board",
+        "Defective T-Con timing controller (missing VGH/VGL/AVDD boost voltages or blown SMD fuse)",
+        "Shorted panel COF / CKV clock lines pulling down T-Con boost converter"
+      ],
+      "probable_causes_ar": [
+        "احتراق فيوز الباور أو تلف موسفت التقطيع أو انتفاخ مكثفات الخرج في كارت الباور",
+        "عطل كارت التيكون T-Con أو فقدان جهود VGH / VGL / AVDD أو فيوز التيكون",
+        "قصر في مسارات البانل الداخلية CKV مما يكتم جهود كارت التيكون"
+      ],
+      "bench_tests_en": [
+        "Measure PSU standby 3.3V/5V and PS_ON / 12V–24V rails with mainboard disconnected.",
+        "Test T-Con fuse continuity and VGH (+26V), VGL (-6V), AVDD (+15V) with each left/right ribbon disconnected in turn.",
+        "Isolate faulty panel half using tape method test only to confirm COF vs T-Con."
+      ],
+      "bench_tests_ar": [
+        "قياس فولت الاستعداد 3.3V/5V وفولت 12V بكارت الباور مع فصل المين بورد.",
+        "فحص فيوز التيكون وجهود VGH وVGL وAVDD مع فصل فلاتات البانل يميناً ويساراً بالتبادل.",
+        "تحديد ما إذا كان العطل في كارت T-Con نفسه أم قصر داخلي في البانل."
+      ],
+      "repair_procedure_en": [
+        "Discharge high-voltage primary capacitor via power resistor before servicing PSU.",
+        "Replace bulged 105C low-ESR caps / blown PSU board or matched T-Con part number.",
+        "Re-seat LVDS ribbons cleanly and test stability for 30 minutes."
+      ],
+      "repair_procedure_ar": [
+        "تفريغ المكثف الكبير بمقاومة تفريغ قبل لمس كارت الباور.",
+        "استبدال المكثفات المنتفخة أو تغيير كارت الباور / كارت التيكون برقم القطعة المطابق.",
+        "تنظيف وتثبيت فلاتات LVDS والاختبار لمدة 30 دقيقة."
+      ],
+      "required_tools": ["Multimeter", "400V Capacitor Discharge Tool", "Hot Air / Soldering Iron", "ESR Meter"],
+      "recommended_part_ids": ["prt_tv_tcon_board", "prt_tv_power_board"],
+      "safety_warning_en": "Mains AC primary side of TV power boards holds lethal DC voltage (>320V–400V) even minutes after unplugging.",
+      "safety_warning_ar": "الجانب الابتدائي لكارت باور التلفاز يحتفظ بجهد خطير يتجاوز 320–400 فولت حتى بعد فصل الفيشة."
+    },
+    {
+      "id": "flt_mower_bms_dock_motor",
+      "category": "Mower",
+      "subsystem": "Dock Charging, BMS & Blade Motor",
+      "severity": "MEDIUM",
+      "complexity": "MEDIUM",
+      "estimated_minutes": 70,
+      "title_en": "Robotic Mower Dock Charging Failure, BMS Lock, or Blade Motor Error",
+      "title_ar": "عطل شحن قاعدة جزازة العشب الروبوتية أو قفل البطارية BMS أو موتور الشفرة",
+      "visual_cues_en": [
+        "Oxidized brass charging nose contacts on mower or base station",
+        "Tangled grass/twine wrapped tightly around blade disc bearing",
+        "Moisture condensation inside bottom chassis seal"
+      ],
+      "visual_cues_ar": [
+        "أكسدة على أقطاب الشحن النحاسية بالجزازة أو القاعدة",
+        "التفاف أعشاب يابسة أو خيوط حول محور دوران الشفرة",
+        "رطوبة أو تسرب ماء داخل غطاء الهيكل السفلي"
+      ],
+      "symptoms_en": ["mower not charging", "blade motor blocked", "dock error", "battery low error", "mower dead"],
+      "symptoms_ar": ["الجزازة لا تشحن", "توقف موتور الشفرة", "خطأ قاعدة الشحن", "الجزازة فاصلة"],
+      "keywords": ["mower", "robotic", "worx", "husqvarna", "gardena", "dock", "blade", "bms", "جزازة"],
+      "probable_causes_en": [
+        "High contact resistance on corroded dock whiskers / nose plates",
+        "Over-discharged winter-stored Li-ion battery pack locked by BMS",
+        "Seized blade motor bearing or Hall sensor moisture corrosion"
+      ],
+      "probable_causes_ar": [
+        "تأكسد نقاط التلامس بين الجزازة ومحطة الشحن مما يمنع مرور التيار",
+        "انخفاض جهد خلايا البطارية بعد التخزين الشتوي وتفعيل قفل BMS",
+        "تلف رولمان موتور الشفرة أو رطوبة على حساس الدوران Hall Sensor"
+      ],
+      "bench_tests_en": [
+        "Measure base station open-circuit and loaded charging voltage (20V–28V).",
+        "Inspect battery thermistor and individual Li-ion series cell voltages.",
+        "Spin blade hub manually to detect bearing resistance and check Hall sensor continuity."
+      ],
+      "bench_tests_ar": [
+        "قياس جهد قاعدة الشحن (20–28 فولت) أثناء وجود الجزازة بالقاعدة.",
+        "فحص توازن خلايا البطارية وحساس الحرارة الداخلي.",
+        "فحص سلاسة دوران موتور الشفرة يدوياً وقياس حساس الدوران."
+      ],
+      "repair_procedure_en": [
+        "Polish dock contacts and apply dielectric contact grease.",
+        "Clear blade hub debris, replace waterproof O-ring seal, and swap battery/motor module if failed.",
+        "Run perimeter wire signal and dock-return verification."
+      ],
+      "repair_procedure_ar": [
+        "تنظيف نقاط التلامس النحاسية واستخدام شحم حماية ضد الرطوبة.",
+        "تنظيف محور الشفرة وتجديد جلدة العزل واستبدال البطارية أو الموتور التالف.",
+        "اختبار العودة التلقائية للقاعدة قبل التسليم."
+      ],
+      "required_tools": ["Multimeter", "Contact Cleaner", "Silicone Seal Grease", "Battery Analyzer"],
+      "recommended_part_ids": ["prt_mower_battery_motor"],
+      "safety_warning_en": "Remove battery fuse/key and wear cut-resistant gloves before rotating or unbolting mower cutting disc blades.",
+      "safety_warning_ar": "انزع مفتاح الأمان والبطارية وارتدِ قفازات الحماية قبل لمس أو فك قرص الشفرات الحادة."
+    }
+  ]
+}

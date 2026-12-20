@@ -1,0 +1,6 @@
+{
+  "name": "FixFlow",
+  "description": "Offline-first repair shop management system for repair orders, customers, quotations, invoices, spare-parts inventory, and financial reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

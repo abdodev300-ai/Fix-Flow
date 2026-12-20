@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">Bahasa Melayu</string>
+    <string name="setup_wizard_title">Persediaan Pantas Bengkel</string>
+    <string name="choose_language_25">Pilih Bahasa (25 Bahasa)</string>
+    <string name="sign_in_with_google">Log masuk dengan Google</string>
+</resources>

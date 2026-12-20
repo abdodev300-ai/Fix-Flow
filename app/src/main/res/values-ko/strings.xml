@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">한국어</string>
+    <string name="setup_wizard_title">매장 빠른 설정</string>
+    <string name="choose_language_25">언어 선택 (25개 언어)</string>
+    <string name="sign_in_with_google">Google로 로그인</string>
+</resources>

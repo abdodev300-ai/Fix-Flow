@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">Türkçe</string>
+    <string name="setup_wizard_title">Hızlı Atölye Kurulumu</string>
+    <string name="choose_language_25">Dil Seçin (25 Dil)</string>
+    <string name="sign_in_with_google">Google ile Giriş Yap</string>
+</resources>

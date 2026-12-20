@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">हिन्दी</string>
+    <string name="setup_wizard_title">वर्कशॉप त्वरित सेटअप</string>
+    <string name="choose_language_25">भाषा चुनें (25 भाषाएं)</string>
+    <string name="sign_in_with_google">Google से साइन इन करें</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FixFlow</string>
+    <string name="language_native_name">Tiếng Việt</string>
+    <string name="setup_wizard_title">Thiết lập nhanh cửa hàng</string>
+    <string name="choose_language_25">Chọn ngôn ngữ (25 ngôn ngữ)</string>
+    <string name="sign_in_with_google">Đăng nhập bằng Google</string>
+</resources>

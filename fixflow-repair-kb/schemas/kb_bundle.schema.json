@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixflow.local/schemas/kb_bundle.schema.json",
+  "title": "FixFlow Repair Knowledge Base Commercial Ingestion Bundle",
+  "description": "Strict schema for importing verified, commercially licensed finished-electronics repair knowledge into SQLite.",
+  "type": "object",
+  "required": ["bundle_version", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "bundle_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title_en",
+          "title_ar",
+          "source_type",
+          "publisher_name",
+          "source_url",
+          "retrieved_at",
+          "license_code",
+          "commercial_clearance_status"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 2 },
+          "title_en": { "type": "string", "minLength": 2 },
+          "title_ar": { "type": "string", "minLength": 2 },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "OEM_SERVICE_MANUAL",
+              "SCHEMATIC_BOARDVIEW",
+              "TECHNICAL_BULLETIN",
+              "LAB_VERIFIED_CASE",
+              "OPEN_REPAIR_DOC",
+              "FIELD_ENGINEERING_REPORT"
+            ]
+          },
+          "publisher_name": { "type": "string", "minLength": 2 },
+          "source_url": {
+            "type": "string",
+            "pattern": "^(https?://|internal://|manual://).+"
+          },
+          "publication_date": { "type": "string" },
+          "retrieved_at": { "type": "string", "minLength": 4 },
+          "author_or_maintainer": { "type": "string" },
+          "license_code": { "type": "string", "minLength": 2 },
+          "license_evidence_note": { "type": "string" },
+          "commercial_clearance_status": {
+            "type": "string",
+            "enum": ["VERIFIED"]
+          },
+          "attribution_text": { "type": "string" },
+          "checksum_sha256": { "type": "string" }
+        }
+      }
+    },
+    "brands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "slug", "name_en", "name_ar"],
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "name_en": { "type": "string" },
+          "name_ar": { "type": "string" },
+          "official_support_url": { "type": "string" },
+          "country_code": { "type": "string" }
+        }
+      }
+    },
+    "device_models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "brand_id", "category_code", "model_name", "source_id"],
+        "properties": {
+          "id": { "type": "string" },
+          "brand_id": { "type": "string" },
+          "category_code": {
+            "type": "string",
+            "enum": [
+              "SMARTPHONES_TABLETS",
+              "LAPTOPS_COMPUTERS",
+              "MONITORS_TVS",
+              "GAMING_CONSOLES",
+              "HOME_ELECTRONICS",
+              "BOARD_POWER_IC_SUBSYSTEMS"
+            ]
+          },
+          "model_name": { "type": "string" },
+          "model_code": { "type": "string" },
+          "board_number": { "type": "string" },
+          "soc_or_chipset": { "type": "string" },
+          "pmic_or_charging_ic": { "type": "string" },
+          "release_year": { "type": "integer", "minimum": 1980, "maximum": 2100 },
+          "notes_en": { "type": "string" },
+          "notes_ar": { "type": "string" },
+          "source_id": { "type": "string" }
+        }
+      }
+    },
+    "fault_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "fault_code",
+          "category_code",
+          "title_en",
+          "title_ar",
+          "summary_en",
+          "summary_ar",
+          "severity",
+          "repair_difficulty",
+          "source_id"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "fault_code": { "type": "string" },
+          "category_code": {
+            "type": "string",
+            "enum": [
+              "SMARTPHONES_TABLETS",
+              "LAPTOPS_COMPUTERS",
+              "MONITORS_TVS",
+              "GAMING_CONSOLES",
+              "HOME_ELECTRONICS",
+              "BOARD_POWER_IC_SUBSYSTEMS"
+            ]
+          },
+          "brand_id": { "type": ["string", "null"] },
+          "model_id": { "type": ["string", "null"] },
+          "subsystem_code": { "type": ["string", "null"] },
+          "title_en": { "type": "string" },
+          "title_ar": { "type": "string" },
+          "summary_en": { "type": "string" },
+          "summary_ar": { "type": "string" },
+          "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+          "repair_difficulty": {
+            "type": "string",
+            "enum": [
+              "LEVEL_1_MODULAR",
+              "LEVEL_2_BOARD_BASIC",
+              "LEVEL_3_MICROSOLDERING",
+              "LEVEL_4_REBALL_BGA"
+            ]
+          },
+          "estimated_repair_minutes": { "type": "integer", "minimum": 0 },
+          "requires_microsoldering": { "type": "boolean" },
+          "requires_programmer": { "type": "boolean" },
+          "safety_warnings_en": { "type": "string" },
+          "safety_warnings_ar": { "type": "string" },
+          "evidence_level": {
+            "type": "string",
+            "enum": ["CONFIRMED_OEM_BULLETIN", "CONFIRMED_CASE", "DIAGNOSTIC_GUIDANCE"]
+          },
+          "revision_notes": { "type": "string" },
+          "source_id": { "type": "string" },
+          "symptoms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "symptom_en", "symptom_ar", "symptom_type", "source_id"],
+              "properties": {
+                "id": { "type": "string" },
+                "symptom_en": { "type": "string" },
+                "symptom_ar": { "type": "string" },
+                "symptom_type": {
+                  "type": "string",
+                  "enum": [
+                    "POWER",
+                    "CHARGING",
+                    "DISPLAY",
+                    "THERMAL",
+                    "AUDIO",
+                    "CONNECTIVITY",
+                    "BOOT_POST",
+                    "MECHANICAL_ELECTRICAL"
+                  ]
+                },
+                "measurable_indicator": { "type": "string" },
+                "source_id": { "type": "string" },
+                "sort_order": { "type": "integer" }
+              }
+            }
+          },
+          "root_causes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "cause_en", "cause_ar", "source_id"],
+              "properties": {
+                "id": { "type": "string" },
+                "cause_en": { "type": "string" },
+                "cause_ar": { "type": "string" },
+                "component_designator": { "type": "string" },
+                "rail_or_line_name": { "type": "string" },
+                "failure_mechanism": { "type": "string" },
+                "probability_rank": { "type": "integer", "minimum": 1 },
+                "certainty_level": {
+                  "type": "string",
+                  "enum": [
+                    "CONFIRMED_OEM_SPEC",
+                    "LAB_VERIFIED_CAUSE",
+                    "HIGH_PROBABILITY_HYPOTHESIS",
+                    "DIAGNOSTIC_HYPOTHESIS"
+                  ]
+                },
+                "confidence_percent": { "type": ["integer", "null"], "minimum": 1, "maximum": 100 },
+                "is_confirmed_by_measurement": { "type": "boolean" },
+                "source_id": { "type": "string" }
+              }
+            }
+          },
+          "diagnostic_steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "step_order", "title_en", "title_ar", "instruction_en", "instruction_ar", "source_id"],
+              "properties": {
+                "id": { "type": "string" },
+                "step_order": { "type": "integer", "minimum": 1 },
+                "title_en": { "type": "string" },
+                "title_ar": { "type": "string" },
+                "instruction_en": { "type": "string" },
+                "instruction_ar": { "type": "string" },
+                "test_point": { "type": "string" },
+                "expected_reading": { "type": "string" },
+                "faulty_reading": { "type": "string" },
+                "required_tool": {
+                  "type": "string",
+                  "enum": [
+                    "MULTIMETER",
+                    "DC_POWER_SUPPLY",
+                    "THERMAL_CAMERA",
+                    "OSCILLOSCOPE",
+                    "USB_C_METER",
+                    "PROGRAMMER",
+                    "VISUAL_MICROSCOPE",
+                    "ESR_METER",
+                    "SOFTWARE_DIAGNOSTIC"
+                  ]
+                },
+                "evidence_classification": {
+                  "type": "string",
+                  "enum": ["OEM_TEST_SPEC", "MEASUREMENT_CHECK", "HYPOTHESIS_TEST"]
+                },
+                "source_id": { "type": "string" }
+              }
+            }
+          },
+          "repair_procedures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "step_order", "action_en", "action_ar", "source_id"],
+              "properties": {
+                "id": { "type": "string" },
+                "step_order": { "type": "integer", "minimum": 1 },
+                "action_en": { "type": "string" },
+                "action_ar": { "type": "string" },
+                "replacement_part_spec": { "type": "string" },
+                "torque_or_temp_spec": { "type": "string" },
+                "post_repair_verification_en": { "type": "string" },
+                "post_repair_verification_ar": { "type": "string" },
+                "source_id": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "technical_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "doc_type",
+          "title_en",
+          "title_ar",
+          "category_code",
+          "file_format",
+          "file_path_or_ref",
+          "source_id"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "doc_type": {
+            "type": "string",
+            "enum": [
+              "SERVICE_MANUAL",
+              "SCHEMATIC",
+              "BOARDVIEW",
+              "IC_DATASHEET",
+              "REPAIR_BULLETIN"
+            ]
+          },
+          "title_en": { "type": "string" },
+          "title_ar": { "type": "string" },
+          "category_code": { "type": "string" },
+          "brand_id": { "type": ["string", "null"] },
+          "model_id": { "type": ["string", "null"] },
+          "file_format": { "type": "string", "enum": ["PDF", "BRD", "BV", "CAD", "JSON"] },
+          "file_path_or_ref": { "type": "string" },
+          "file_sha256": { "type": "string" },
+          "language_code": { "type": "string", "enum": ["en", "ar", "bilingual"] },
+          "page_count": { "type": "integer", "minimum": 0 },
+          "revision": { "type": "string" },
+          "published_date": { "type": "string" },
+          "source_id": { "type": "string" }
+        }
+      }
+    }
+  }
+}
